@@ -13,14 +13,17 @@
 <body>
   <h1>Privacy Policy</h1>
   <p><strong>Effective date:</strong> December 26, 2026</p>
-  <p><strong>dr-ofn Kanal Beyni</strong> is a single-owner, read-only desktop utility created strictly to retrieve analytics and channel metadata for the owner's own YouTube channel (<code>@dr_ofn</code>).</p>
+  <p><strong>dr-ofn Kanal Beyni</strong> is a single-owner, local desktop utility created strictly to retrieve analytics, media metadata, and comment summaries for the owner's own YouTube channel (<code>@dr_ofn</code>) and Instagram professional account (<code>@dr__ofn</code>), and to send private status notifications to the owner's own Telegram chat.</p>
   <h2>Data Accessed</h2>
-  <p>Only read-only YouTube scopes are requested: <code>youtube.readonly</code> and <code>yt-analytics.readonly</code>. No Google Drive, Gmail, Photos, Contacts, or Calendar data is accessed.</p>
-  <h2>Storage &amp; Retention</h2>
-  <p>Fetched metrics and OAuth tokens are stored solely on the owner's local computer: OAuth credentials live under <code>~/.config/kanal-beyni/</code> (file mode <code>0600</code>), while fetched analytics and channel metadata are stored in a separate local SQLite database inside the owner's local application folder (<code>yayin/sosyal_asistan.sqlite</code>, file mode <code>0600</code>). No data is sold, transferred, or shared with third parties.</p>
-  <p>Automated 30-day maintenance clears expired comment text from the local database and prunes news items older than 30 days. Channel summary rows and historical video metric snapshots remain local until the owner manually deletes the database file.</p>
+  <p><strong>YouTube (Google API):</strong> Only read-only scopes are requested: <code>youtube.readonly</code> and <code>yt-analytics.readonly</code>. No Google Drive, Gmail, Photos, Contacts, or Calendar data is accessed.</p>
+  <p><strong>Instagram (Meta Unified Login / Graph API):</strong> Used exclusively in read-only mode to fetch the owner's own profile counts (<code>followers_count</code>, <code>media_count</code>), media metrics, and comment threads. Meta requires the <code>instagram_manage_comments</code> permission to read comments on Instagram media; this utility does not publish content, send direct messages, reply to comments, or manage ads.</p>
+  <p><strong>Public RSS &amp; News Feeds:</strong> Read-only public feeds are fetched to assemble local topic briefings.</p>
+  <h2>Storage, Telegram Reporting &amp; Retention</h2>
+  <p>Fetched metrics, comments, and API credentials are stored locally on the owner's computer: OAuth and API credentials live under <code>~/.config/kanal-beyni/</code> (file mode <code>0600</code>); channel analytics, comments, and news briefings live in <code>yayin/sosyal_asistan.sqlite</code> (file mode <code>0600</code>); and Telegram bot command inbox metadata lives in <code>yayin/yayin.sqlite</code> (file mode <code>0600</code>). No data is sold to or shared with third-party brokers.</p>
+  <p>When enabled by the owner, the local Telegram bot sends concise status digests (channel counts, project status, masked alert summaries, and draft approval prompts) solely to the owner's allowlisted private Telegram chat via the Telegram Bot API.</p>
+  <p>Automated 30-day maintenance clears expired comment text from the local database and prunes news items older than 30 days. Channel summary rows and historical video metric snapshots remain local until the owner manually deletes the database files.</p>
   <h2>Revocation &amp; Deletion</h2>
-  <p>Access can be revoked at any time via <a href="https://myaccount.google.com/permissions">Google Account Permissions</a>. To remove all local data, delete both the OAuth configuration directory (<code>~/.config/kanal-beyni/</code>) and the local SQLite database file (<code>yayin/sosyal_asistan.sqlite</code>).</p>
+  <p>Access can be revoked at any time via <a href="https://myaccount.google.com/permissions">Google Account Permissions</a> (YouTube), <a href="https://www.instagram.com/accounts/manage_access/">Instagram Authorized Apps</a>, or <a href="https://www.facebook.com/settings?tab=business_tools">Meta Business Integrations</a> (Instagram / Meta Unified Login). To remove all local data, delete the credential directory (<code>~/.config/kanal-beyni/</code>) and both local SQLite databases (<code>yayin/sosyal_asistan.sqlite</code> and <code>yayin/yayin.sqlite</code>).</p>
   <h2>Contact</h2>
   <p>Questions regarding this utility may be submitted via <a href="https://github.com/dr-ofn/kanal-beyni/issues">GitHub Issues</a>.</p>
 </body>
